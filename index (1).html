@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WSWDP6LH');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebEngage Push Test | Demo Store</title>
+  <style>
+    body {
+      background: #f4f6f8;
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0077ff, #00d4ff);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav button.nav-link {
+      background: none;
+      border: none;
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    nav button.nav-link:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #00d4ff, #0077ff);
+      color: white;
+      border-radius: 16px;
+      padding: 60px 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    #testPush {
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    #testPush:hover {
+      background-color: #ff8533;
+      transform: scale(1.05);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+
+    .product-card p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #0077ff;
+    }
+
+    .add-to-cart {
+      background: #0077ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .add-to-cart:hover {
+      background: #005fcc;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Login modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 14px;
+      padding: 30px 30px 25px;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #888;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #333;
+    }
+
+    .modal-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #0077ff;
+    }
+
+    .modal-box p.subtitle {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .phone-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .phone-input-wrap span.prefix {
+      background: #f0f2f5;
+      padding: 12px 10px;
+      font-size: 1rem;
+      color: #555;
+      border-right: 1px solid #ddd;
+    }
+
+    .phone-input-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 12px 10px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    #loginSubmit {
+      width: 100%;
+      background: #0077ff;
+      color: white;
+      border: none;
+      padding: 13px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #loginSubmit:hover {
+      background: #005fcc;
+    }
+
+    .login-error {
+      color: #e0392c;
+      font-size: 0.85rem;
+      margin: -10px 0 14px;
+      display: none;
+    }
+
+    .login-success {
+      color: #1a9e5c;
+      font-size: 0.95rem;
+      margin-top: 4px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WSWDP6LH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <header>
+    <h1>EngageShop</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">Offers</a>
+      <a href="#">Contact</a>
+      <button class="nav-link" id="loginTab">Login</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Welcome to EngageShop</h2>
+      <p>Exclusive deals, trending products, and push notifications powered by WebEngage 🚀</p>
+      <button id="testPush">Enable Push Notifications</button>
+    </section>
+
+    <section class="products">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?auto=format&fit=crop&w=800&q=80" alt="Running Shoes" />
+        <h3>Running Shoes</h3>
+        <p>Lightweight and comfortable for daily workouts.</p>
+        <div class="price">$59.99</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1580894908361-967195033215?auto=format&fit=crop&w=800&q=80" alt="Wireless Headphones" />
+        <h3>Wireless Headphones</h3>
+        <p>Noise-cancelling headphones with deep bass.</p>
+        <div class="price">$89.99</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80" alt="Smart Watch" />
+        <h3>Smart Watch</h3>
+        <p>Track your fitness and stay connected on the go.</p>
+        <div class="price">$129.99</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80" alt="Laptop" />
+        <h3>Lightweight Laptop</h3>
+        <p>Portable power for work, entertainment, and more.</p>
+        <div class="price">$749.99</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1606813902786-07c2b59dfa3b?auto=format&fit=crop&w=800&q=80" alt="Backpack" />
+        <h3>Travel Backpack</h3>
+        <p>Spacious, stylish, and waterproof backpack for everyday use.</p>
+        <div class="price">$49.99</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1616628188502-414c1a78ef06?auto=format&fit=crop&w=800&q=80" alt="Sunglasses" />
+        <h3>Polarized Sunglasses</h3>
+        <p>UV-protected lenses with sleek modern design.</p>
+        <div class="price">$39.99</div>
+        <button class="add-to-cart">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 EngageShop. All rights reserved.</p>
+    <p>Made for WebEngage Push Notification Testing.</p>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+      <button class="modal-close" id="loginClose" aria-label="Close">&times;</button>
+      <h2>Login</h2>
+      <p class="subtitle">Enter your mobile number to continue</p>
+      <div class="phone-input-wrap">
+        <span class="prefix">+91</span>
+        <input type="tel" id="mobileNumber" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="numeric" />
+      </div>
+      <p class="login-error" id="loginError">Please enter a valid 10-digit mobile number.</p>
+      <button id="loginSubmit">Continue</button>
+      <p class="login-success" id="loginSuccess">✅ Logged in successfully!</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("testPush").addEventListener("click", function () {
+      webengage.notification.onClick();
+      alert("Push Notification test triggered!");
+    });
+
+    const buttons = document.querySelectorAll(".add-to-cart");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        alert("Item added to cart!");
+        // Example WebEngage tracking:
+        // webengage.track("Added to Cart", { product_name: "Running Shoes", price: 59.99 });
+      });
+    });
+
+    // Login modal logic
+    const loginTab = document.getElementById("loginTab");
+    const loginModal = document.getElementById("loginModal");
+    const loginClose = document.getElementById("loginClose");
+    const loginSubmit = document.getElementById("loginSubmit");
+    const mobileInput = document.getElementById("mobileNumber");
+    const loginError = document.getElementById("loginError");
+    const loginSuccess = document.getElementById("loginSuccess");
+
+    function openLoginModal() {
+      loginModal.classList.add("active");
+      loginError.style.display = "none";
+      loginSuccess.style.display = "none";
+      mobileInput.value = "";
+      mobileInput.focus();
+    }
+
+    function closeLoginModal() {
+      loginModal.classList.remove("active");
+    }
+
+    loginTab.addEventListener("click", openLoginModal);
+    loginClose.addEventListener("click", closeLoginModal);
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+
+    // Only allow digits in the mobile field
+    mobileInput.addEventListener("input", () => {
+      mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    loginSubmit.addEventListener("click", () => {
+      const number = mobileInput.value.trim();
+      const isValid = /^[6-9]\d{9}$/.test(number);
+
+      if (!isValid) {
+        loginError.style.display = "block";
+        loginSuccess.style.display = "none";
+        return;
+      }
+
+      loginError.style.display = "none";
+      loginSuccess.style.display = "block";
+
+      // Example WebEngage identify/login tracking:
+      // webengage.user.login(number);
+      // webengage.track("Login Attempted", { mobile_number: number });
+
+      setTimeout(() => {
+        closeLoginModal();
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
