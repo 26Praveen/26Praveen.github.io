@@ -1,4 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WSWDP6LH');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebEngage Push Test | Demo Store</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f6f8;
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0077ff, #00d4ff);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 500;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav button.nav-link {
+      background: none;
+      border: none;
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      font-weight: 500;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    nav button.nav-link:hover {
+      text-decoration: underline;
+    }
+
+    .cart-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-left: 25px;
+    }
+
+    .cart-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #ff6600;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      text-align: center;
+      background: linear-gradient(135deg, #00d4ff, #0077ff);
+      color: white;
+      border-radius: 16px;
+      padding: 60px 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+    }
+
+    #testPush {
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    #testPush:hover {
+      background-color: #ff8533;
+      transform: scale(1.05);
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin: 10px 0 25px;
+      color: #222;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+
+    .product-card p {
+      font-size: 0.95rem;
+      color: #666;
+      min-height: 42px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #0077ff;
+    }
+
+    .add-to-cart {
+      background: #0077ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%;
+    }
+
+    .add-to-cart:hover {
+      background: #005fcc;
+    }
+
+    .add-to-cart.added {
+      background: #1a9e5c;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px 10px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    /* Modal shared styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 14px;
+      padding: 30px 30px 25px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: #888;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #333;
+    }
+
+    .modal-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #0077ff;
+    }
+
+    .modal-box p.subtitle {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    .field-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: #0077ff;
+    }
+
+    .phone-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .phone-input-wrap span.prefix {
+      background: #f0f2f5;
+      padding: 12px 10px;
+      font-size: 1rem;
+      color: #555;
       border-right: 1px solid #ddd;
+
+
+border-right: 1px solid #ddd;
     }
 
     .phone-input-wrap input {
@@ -329,341 +661,3 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         price: 45.99,
         img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80"
       },
-            },
-      {
-        id: "fitnessband",
-        name: "Fitness Tracker Band",
-        desc: "Monitor heart rate, steps, and sleep around the clock.",
-        price: 34.99,
-        img: "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "camera",
-        name: "Digital Camera",
-        desc: "Capture crisp photos and videos with ease.",
-        price: 299.99,
-        img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "chair",
-        name: "Ergonomic Office Chair",
-        desc: "All-day comfort and lumbar support for your desk setup.",
-        price: 159.99,
-        img: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "coffeemaker",
-        name: "Coffee Maker",
-        desc: "Brew barista-style coffee at home in minutes.",
-        price: 79.99,
-        img: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        id: "mouse",
-        name: "Gaming Mouse",
-        desc: "Precision-tuned sensor with customizable RGB lighting.",
-        price: 29.99,
-        img: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
-
-    // ---------- State ----------
-    let cart = []; // { id, name, price, img, qty }
-    let loggedInUser = null; // { name, email, mobile }
-
-    const formatPrice = (n) => "$" + n.toFixed(2);
-
-    // ---------- Render products ----------
-    const productsGrid = document.getElementById("productsGrid");
-    PRODUCTS.forEach((product) => {
-      const card = document.createElement("div");
-      card.className = "product-card";
-      card.innerHTML = `
-        <img src="${product.img}" alt="${product.name}" />
-        <h3>${product.name}</h3>
-        <p>${product.desc}</p>
-        <div class="price">${formatPrice(product.price)}</div>
-        <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
-      `;
-      productsGrid.appendChild(card);
-    });
-
-    productsGrid.querySelectorAll(".add-to-cart").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const productId = btn.getAttribute("data-id");
-        addToCart(productId);
-
-        const originalText = btn.textContent;
-        btn.textContent = "Added ✓";
-        btn.classList.add("added");
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.classList.remove("added");
-        }, 900);
-      });
-    });
-
-    function addToCart(productId) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      if (!product) return;
-
-      const existing = cart.find((item) => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, qty: 1 });
-      }
-
-      renderCart();
-      updateCartCount();
-
-      // Example WebEngage tracking:
-      // webengage.track("Added to Cart", { product_name: product.name, price: product.price });
-    }
-
-    function updateCartCount() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      const cartCountEl = document.getElementById("cartCount");
-      if (count > 0) {
-        cartCountEl.style.display = "flex";
-        cartCountEl.textContent = count;
-      } else {
-        cartCountEl.style.display = "none";
-      }
-    }
-
-    function cartSubtotal() {
-      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    }
-
-    function renderCart() {
-      const wrap = document.getElementById("cartItemsWrap");
-      const emptyMsg = document.getElementById("cartEmptyMsg");
-      const totalRow = document.getElementById("cartTotalRow");
-      const checkoutBtn = document.getElementById("goToCheckout");
-
-      wrap.innerHTML = "";
-
-      if (cart.length === 0) {
-        wrap.appendChild(emptyMsg);
-        emptyMsg.style.display = "block";
-        totalRow.style.display = "none";
-        checkoutBtn.disabled = true;
-        return;
-      }
-
-      totalRow.style.display = "flex";
-      checkoutBtn.disabled = false;
-
-      cart.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "cart-item";
-        row.innerHTML = `
-          <img src="${item.img}" alt="${item.name}" />
-          <div class="cart-item-info">
-            <h4>${item.name}</h4>
-            <div class="price">${formatPrice(item.price)}</div>
-          </div>
-          <div class="qty-controls">
-            <button class="qty-decrease" data-id="${item.id}">−</button>
-            <span>${item.qty}</span>
-            <button class="qty-increase" data-id="${item.id}">+</button>
-          </div>
-        `;
-        wrap.appendChild(row);
-      });
-
-      document.getElementById("cartTotalValue").textContent = formatPrice(cartSubtotal());
-
-      wrap.querySelectorAll(".qty-increase").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = cart.find((i) => i.id === btn.getAttribute("data-id"));
-          if (item) item.qty += 1;
-          renderCart();
-          updateCartCount();
-        });
-      });
-
-      wrap.querySelectorAll(".qty-decrease").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = cart.find((i) => i.id === btn.getAttribute("data-id"));
-          if (item) {
-            item.qty -= 1;
-            if (item.qty <= 0) {
-              cart = cart.filter((i) => i.id !== item.id);
-            }
-          }
-          renderCart();
-          updateCartCount();
-        });
-      });
-    }
-
-    // ---------- Login modal ----------
-    const loginTab = document.getElementById("loginTab");
-    const loginModal = document.getElementById("loginModal");
-    const loginClose = document.getElementById("loginClose");
-    const loginSubmit = document.getElementById("loginSubmit");
-
-    const fullNameInput = document.getElementById("fullName");
-    const emailInput = document.getElementById("emailAddress");
-    const mobileInput = document.getElementById("mobileNumber");
-
-    const nameError = document.getElementById("nameError");
-    const emailError = document.getElementById("emailError");
-    const mobileError = document.getElementById("mobileError");
-    const loginSuccess = document.getElementById("loginSuccess");
-
-    function openLoginModal() {
-      loginModal.classList.add("active");
-      [nameError, emailError, mobileError, loginSuccess].forEach((el) => (el.style.display = "none"));
-      if (loggedInUser) {
-        fullNameInput.value = loggedInUser.name;
-        emailInput.value = loggedInUser.email;
-        mobileInput.value = loggedInUser.mobile;
-      } else {
-        fullNameInput.value = "";
-        emailInput.value = "";
-        mobileInput.value = "";
-      }
-      fullNameInput.focus();
-    }
-
-    function closeLoginModal() {
-      loginModal.classList.remove("active");
-    }
-
-    loginTab.addEventListener("click", openLoginModal);
-    loginClose.addEventListener("click", closeLoginModal);
-    loginModal.addEventListener("click", (e) => {
-      if (e.target === loginModal) closeLoginModal();
-    });
-
-    mobileInput.addEventListener("input", () => {
-      mobileInput.value = mobileInput.value.replace(/\D/g, "").slice(0, 10);
-    });
-
-    loginSubmit.addEventListener("click", () => {
-      const name = fullNameInput.value.trim();
-      const email = emailInput.value.trim();
-      const mobile = mobileInput.value.trim();
-
-      const isNameValid = name.length > 1;
-      const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      const isMobileValid = /^[6-9]\d{9}$/.test(mobile);
-
-      nameError.style.display = isNameValid ? "none" : "block";
-      emailError.style.display = isEmailValid ? "none" : "block";
-      mobileError.style.display = isMobileValid ? "none" : "block";
-
-      if (!isNameValid || !isEmailValid || !isMobileValid) {
-        loginSuccess.style.display = "none";
-        return;
-      }
-
-      loggedInUser = { name, email, mobile };
-      loginSuccess.style.display = "block";
-
-      // Example WebEngage identify/login tracking:
-      // webengage.user.login(mobile);
-      // webengage.user.setAttribute('we_first_name', name);
-      // webengage.user.setAttribute('we_email', email);
-      // webengage.track("Login Attempted", { mobile_number: mobile, email: email });
-
-      setTimeout(() => {
-        closeLoginModal();
-      }, 1200);
-    });
-
-    // ---------- Cart modal ----------
-    const cartTab = document.getElementById("cartTab");
-    const cartModal = document.getElementById("cartModal");
-    const cartClose = document.getElementById("cartClose");
-
-    cartTab.addEventListener("click", () => {
-      renderCart();
-      cartModal.classList.add("active");
-    });
-
-    cartClose.addEventListener("click", () => cartModal.classList.remove("active"));
-    cartModal.addEventListener("click", (e) => {
-      if (e.target === cartModal) cartModal.classList.remove("active");
-    });
-
-    // ---------- Checkout modal ----------
-    const checkoutModal = document.getElementById("checkoutModal");
-    const checkoutClose = document.getElementById("checkoutClose");
-    const goToCheckoutBtn = document.getElementById("goToCheckout");
-    const checkoutForm = document.getElementById("checkoutForm");
-    const checkoutSuccess = document.getElementById("checkoutSuccess");
-
-    const checkoutName = document.getElementById("checkoutName");
-    const checkoutEmail = document.getElementById("checkoutEmail");
-    const checkoutAddress = document.getElementById("checkoutAddress");
-
-    const checkoutNameError = document.getElementById("checkoutNameError");
-    const checkoutEmailError = document.getElementById("checkoutEmailError");
-    const checkoutAddressError = document.getElementById("checkoutAddressError");
-
-    goToCheckoutBtn.addEventListener("click", () => {
-      if (cart.length === 0) return;
-
-      cartModal.classList.remove("active");
-      checkoutForm.style.display = "block";
-      checkoutSuccess.style.display = "none";
-
-      checkoutName.value = loggedInUser ? loggedInUser.name : "";
-      checkoutEmail.value = loggedInUser ? loggedInUser.email : "";
-      checkoutAddress.value = "";
-      [checkoutNameError, checkoutEmailError, checkoutAddressError].forEach((el) => (el.style.display = "none"));
-
-      const subtotal = cartSubtotal();
-      document.getElementById("checkoutSubtotal").innerHTML = `<span>Subtotal</span><span>${formatPrice(subtotal)}</span>`;
-      document.getElementById("checkoutTotalValue").textContent = formatPrice(subtotal);
-
-      checkoutModal.classList.add("active");
-
-      // Example WebEngage tracking:
-      // webengage.track("Checkout Started", { cart_total: subtotal, item_count: cart.length });
-    });
-
-    checkoutClose.addEventListener("click", () => checkoutModal.classList.remove("active"));
-    checkoutModal.addEventListener("click", (e) => {
-      if (e.target === checkoutModal) checkoutModal.classList.remove("active");
-    });
-
-    document.getElementById("checkoutSubmit").addEventListener("click", () => {
-      const name = checkoutName.value.trim();
-      const email = checkoutEmail.value.trim();
-      const address = checkoutAddress.value.trim();
-
-      const isNameValid = name.length > 1;
-      const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      const isAddressValid = address.length > 5;
-
-      checkoutNameError.style.display = isNameValid ? "none" : "block";
-      checkoutEmailError.style.display = isEmailValid ? "none" : "block";
-      checkoutAddressError.style.display = isAddressValid ? "none" : "block";
-
-      if (!isNameValid || !isEmailValid || !isAddressValid) return;
-
-      const orderId = "ES" + Math.floor(100000 + Math.random() * 900000);
-      document.getElementById("orderId").textContent = orderId;
-
-      checkoutForm.style.display = "none";
-      checkoutSuccess.style.display = "block";
-
-      // Example WebEngage tracking:
-      // webengage.track("Order Placed", { order_id: orderId, cart_total: cartSubtotal(), item_count: cart.length });
-
-      cart = [];
-      renderCart();
-      updateCartCount();
-
-      setTimeout(() => {
-        checkoutModal.classList.remove("active");
-      }, 3000);
-    });
-  </script>
-</body>
-</html>
